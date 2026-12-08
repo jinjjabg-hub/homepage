@@ -4,8 +4,16 @@
 // 상호·주소·전화는 네이버 스마트플레이스와 글자 하나까지 같게 맞춰 주세요.
 // ─────────────────────────────────────────────────────────────
 
-/** 실제 도메인이 정해지면 바꿉니다 (canonical·sitemap·og에 쓰임). */
-export const SITE_URL = 'https://tm-link.pages.dev';
+/**
+ * 사이트가 올라가는 주소 (canonical·sitemap·og·모든 링크에 쓰임).
+ * - 지금: GitHub Pages  https://jinjjabg-hub.github.io/homepage/tmlink/
+ * - 고객 도메인으로 옮기면: SITE_URL = 'https://도메인', BASE_PATH = '/'
+ */
+export const SITE_URL = 'https://jinjjabg-hub.github.io';
+export const BASE_PATH = '/homepage/tmlink/';
+
+/** 사이트 안 주소에 BASE_PATH를 붙인다. u('/contact/') → '/homepage/tmlink/contact/' */
+export const u = (path: string) => BASE_PATH.replace(/\/$/, '') + path;
 
 export const site = {
   name: 'TM LINK',

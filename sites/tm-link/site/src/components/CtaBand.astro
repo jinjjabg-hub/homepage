@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site, telHref } from '../data/site';
+import { site, telHref, u } from '../data/site';
 interface Props { title?: string; text?: string }
 const { title = '만들고 싶은 앱, 이야기부터 시작해요.', text = `${site.serviceArea} · ${site.responseTime}` } = Astro.props;
 ---
@@ -12,7 +12,7 @@ const { title = '만들고 싶은 앱, 이야기부터 시작해요.', text = `$
       <p class="cta-band__text">{text}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn--primary" href="/contact/">상담 신청하기 <Icon name="arrow" size={18} /></a>
+      <a class="btn btn--primary" href={u('/contact/')}>상담 신청하기 <Icon name="arrow" size={18} /></a>
       <a class="btn btn--ghost" href={telHref}><Icon name="phone" size={18} /> 전화 {site.phone}</a>
     </div>
   </div>

@@ -10,7 +10,7 @@ npm run build    # dist/ 에 완성본 생성
 ## 빈 정보 채우기 — `src/data/site.ts` 한 곳만 고치면 됩니다
 | 항목 | 넣으면 바뀌는 곳 |
 | --- | --- |
-| `SITE_URL` (실제 도메인) | canonical, sitemap, og 이미지 주소. `public/robots.txt`의 Sitemap 주소도 같이 바꾸기 |
+| `SITE_URL`, `BASE_PATH` | 사이트 주소. 지금은 GitHub Pages(`https://jinjjabg-hub.github.io` + `/homepage/tmlink/`). 고객 도메인이나 Cloudflare로 옮기면 `SITE_URL='https://도메인'`, `BASE_PATH='/'`로 바꾸고 `public/robots.txt`의 Sitemap 주소도 같이 바꾸기 |
 | `address`, `postalCode` | 오시는 길, 바닥글, JSON-LD |
 | `naverMapUrl` | 오시는 길 "네이버 지도로 길찾기" 버튼이 나타남 |
 | `hours`, `visitNote` | 오시는 길 운영 시간·방문 안내 |

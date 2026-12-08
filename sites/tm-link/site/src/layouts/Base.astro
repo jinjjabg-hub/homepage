@@ -6,7 +6,7 @@ import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { site, apps, telHref, SITE_URL } from '../data/site';
+import { site, apps, telHref, SITE_URL, u } from '../data/site';
 
 interface Props {
   title: string;
@@ -16,14 +16,15 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE_URL).href;
-const ogImage = new URL('/og.png', SITE_URL).href;
+const ogImage = new URL(u('/og.png'), SITE_URL).href;
+const home = new URL(u('/'), SITE_URL).href;
 
 const nav = [
   { href: '/services/', label: '업무 분야' },
   { href: '/about/', label: '대표 소개' },
   { href: '/location/', label: '오시는 길' },
 ];
-const isCurrent = (href: string) => path === href;
+const isCurrent = (href: string) => path === u(href);
 
 // 구조화 데이터: 값이 있는 항목만 넣는다 (지어낸 값 없음)
 const address: Record<string, string> = { '@type': 'PostalAddress', addressLocality: site.region, addressCountry: 'KR' };
@@ -31,11 +32,11 @@ if (site.address) address.streetAddress = site.address;
 if (site.postalCode) address.postalCode = site.postalCode;
 const business: Record<string, unknown> = {
   '@type': 'ProfessionalService',
-  '@id': `${SITE_URL}/#business`,
+  '@id': `${home}#business`,
   name: site.name,
   alternateName: site.alternateNames,
   description: `${site.region}의 앱 개발·웹 제작사. 커스텀 앱 제작, 홈페이지·비즈홈 제작, 오토명함·카드북·만두·주주도사를 직접 만들고 운영합니다.`,
-  url: `${SITE_URL}/`,
+  url: home,
   telephone: site.phoneIntl,
   address,
   areaServed: 'KR',
@@ -57,8 +58,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', ...business })
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#0b1530" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
@@ -79,7 +80,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', ...business })
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="logo" href="/" aria-label="TM LINK 홈">
+      <a class="logo" href={u('/')} aria-label="TM LINK 홈">
         <span class="logo__mark" aria-hidden="true">TM</span><span class="logo__word">LINK</span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
@@ -90,10 +91,10 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', ...business })
       <nav id="site-nav" class="site-nav" aria-label="주 메뉴" data-nav>
         <ul>
           {nav.map((item) => (
-            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+            <li><a href={u(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
           ))}
           <li class="site-nav__tel"><a href={telHref}><Icon name="phone" size={16} /> {site.phone}</a></li>
-          <li><a class="btn btn--primary btn--sm" href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>상담 신청</a></li>
+          <li><a class="btn btn--primary btn--sm" href={u('/contact/')} aria-current={isCurrent('/contact/') ? 'page' : undefined}>상담 신청</a></li>
         </ul>
       </nav>
     </div>
@@ -106,7 +107,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', ...business })
   <footer class="site-footer dark">
     <div class="container site-footer__grid">
       <div>
-        <a class="logo logo--footer" href="/" aria-label="TM LINK 홈">
+        <a class="logo logo--footer" href={u('/')} aria-label="TM LINK 홈">
           <span class="logo__mark" aria-hidden="true">TM</span><span class="logo__word">LINK</span>
         </a>
         <p class="site-footer__tag">{site.tagline}</p>
@@ -122,9 +123,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', ...business })
       <nav aria-label="사이트 바로가기">
         <h2 class="site-footer__h">사이트</h2>
         <ul>
-          <li><a href="/">홈</a></li>
-          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><a href="/contact/">상담 신청</a></li>
+          <li><a href={u('/')}>홈</a></li>
+          {nav.map((item) => <li><a href={u(item.href)}>{item.label}</a></li>)}
+          <li><a href={u('/contact/')}>상담 신청</a></li>
         </ul>
       </nav>
       <nav aria-label="TM LINK 서비스">
@@ -144,7 +145,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', ...business })
 
   <nav class="mobile-bar" aria-label="빠른 연락">
     <a class="mobile-bar__tel" href={telHref}><Icon name="phone" size={18} /> 전화하기</a>
-    <a class="mobile-bar__cta" href="/contact/">상담 신청 <Icon name="arrow" size={18} /></a>
+    <a class="mobile-bar__cta" href={u('/contact/')}>상담 신청 <Icon name="arrow" size={18} /></a>
   </nav>
 
   <script>

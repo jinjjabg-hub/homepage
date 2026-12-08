@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { apps } from '../data/site';
+import { apps, u } from '../data/site';
 
 const bizhome = apps[0];
 const tools = apps.slice(1);
@@ -70,7 +70,7 @@ const faqs = [
         <h2 id="custom-title">커스텀 앱 제작</h2>
         <p class="note">업무에 꼭 맞는 앱을 처음부터 만듭니다. 아래 기능은 TM LINK가 자체 서비스에 직접 만들어 지금 운영하고 있는 것들입니다.</p>
         <p><strong>가격</strong> · 만들 범위에 따라 상담 후 견적</p>
-        <a class="btn btn--primary" href="/contact/?type=app">앱 제작 상담 신청 <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--primary" href={u('/contact/?type=app')}>앱 제작 상담 신청 <Icon name="arrow" size={18} /></a>
       </div>
       <ul class="feature-list">
         {capabilities.map((c) => (
@@ -106,7 +106,7 @@ const faqs = [
       </div>
       <p class="note" style="margin-top:16px">부가세(VAT 10%) 별도 · 결제 확인 후 제작 시작 · 10개 이상 단체·기업은 별도 견적 · 개인 도메인 연결은 별도 문의</p>
       <div class="btn-row" style="margin-top:20px">
-        <a class="btn btn--primary" href="/contact/?type=web">홈페이지 제작 상담 신청 <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--primary" href={u('/contact/?type=web')}>홈페이지 제작 상담 신청 <Icon name="arrow" size={18} /></a>
         <a class="btn btn--line" href={bizhome.infoUrl} target="_blank" rel="noopener">비즈홈 제작 사례 보기 <Icon name="external" size={16} /><span class="sr-only">(새 창)</span></a>
       </div>
     </div>
