@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref } from '../data/site';
+
+const interests = ['반영구 눈썹', '남자눈썹', '수정눈썹', '아이라인·입술', '속눈썹 연장·펌', '아카데미·가맹'];
+---
+<Base
+  title="상담 신청 · 눈썹문신·속눈썹 예약 | 이화춘뷰티랩"
+  description="이화춘뷰티랩 상담 신청. 만두·카카오톡·전화로 반영구 눈썹, 남자눈썹, 속눈썹 연장·펌, 아카데미 상담을 받아 보세요."
+>
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="container">
+      <p class="eyebrow" lang="en">Consultation</p>
+      <h1 id="page-title">상담 신청</h1>
+      <p class="lead">편한 방법으로 연락 주세요. 원하시는 시술과 날짜를 알려 주시면 상담을 도와드립니다.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ch-title">
+    <div class="container">
+      <h2 id="ch-title" class="sr-only">상담 채널</h2>
+      <ul class="channels">
+        <li>
+          <a class="channel channel--main" href={site.manduUrl} target="_blank" rel="noopener">
+            <span class="channel__icon"><Icon name="chat" size={24} /></span>
+            <span><span class="channel__title">만두로 상담하기</span><span class="channel__desc">메시지로 사진과 함께 편하게 문의하세요<span class="sr-only"> (새 창)</span></span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={telHref}>
+            <span class="channel__icon"><Icon name="phone" size={24} /></span>
+            <span><span class="channel__title">전화 {site.phone}</span><span class="channel__desc">바로 통화로 예약·상담</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={site.kakaoUrl} target="_blank" rel="noopener">
+            <span class="channel__icon"><Icon name="chat" size={24} /></span>
+            <span><span class="channel__title">카카오톡 채널</span><span class="channel__desc">카카오톡으로 상담하기<span class="sr-only"> (새 창)</span></span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={site.instagramUrl} target="_blank" rel="noopener">
+            <span class="channel__icon"><Icon name="insta" size={24} /></span>
+            <span><span class="channel__title">인스타그램 @chunbeautylab</span><span class="channel__desc">최근 작업 사진 보기<span class="sr-only"> (새 창)</span></span></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="prep" style="margin-top:32px">
+        <h2 style="font-size:1.35rem">상담 때 알려 주시면 좋아요</h2>
+        <ul class="checks">
+          <li><Icon name="check" size={18} /><span>원하시는 시술 (눈썹, 남자눈썹, 아이라인·입술, 속눈썹, 교육)</span></li>
+          <li><Icon name="check" size={18} /><span>예전에 받은 눈썹 문신이 있는지, 있다면 지금 눈썹 사진</span></li>
+          <li><Icon name="check" size={18} /><span>희망하는 날짜와 시간, 방문하실 지점</span></li>
+        </ul>
+      </div>
+
+      {site.formEndpoint && (
+        <form class="form" id="contact-form" novalidate data-endpoint={site.formEndpoint} style="margin-top:32px">
+          <h2 style="font-size:1.35rem">상담 신청서</h2>
+          <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+          <div class="field">
+            <label for="interest">관심 시술 <span class="opt">선택</span></label>
+            <select class="select" id="interest" name="interest">
+              <option value="">아직 모르겠어요</option>
+              {interests.map((i) => <option>{i}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="name">성함 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label>
+            <input class="input" id="name" name="name" autocomplete="name" required aria-describedby="err-name" />
+            <p class="error" id="err-name">성함을 적어 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="phone">연락처 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="err-phone" />
+            <p class="error" id="err-phone">연락 가능한 전화번호를 적어 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="message">하고 싶은 말 <span class="opt">선택</span></label>
+            <textarea class="textarea" id="message" name="message"></textarea>
+          </div>
+          <div class="field">
+            <label class="check" for="agree"><input type="checkbox" id="agree" name="agree" required aria-describedby="err-agree" /> 상담 연락을 위한 성함·연락처 수집에 동의합니다. <span class="req" aria-hidden="true">*</span></label>
+            <p class="error" id="err-agree">동의해 주셔야 접수할 수 있어요.</p>
+          </div>
+          <button class="btn btn--dark" type="submit">상담 신청 보내기</button>
+        </form>
+      )}
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const status = document.getElementById('form-status');
+    if (form && status) {
+      const fields: Array<[string, string, (el: HTMLInputElement) => boolean]> = [
+        ['name', 'err-name', (el) => el.value.trim().length > 0],
+        ['phone', 'err-phone', (el) => /^[0-9\-\s+()]{9,}$/.test(el.value.trim())],
+        ['agree', 'err-agree', (el) => el.checked],
+      ];
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let first: HTMLInputElement | null = null;
+        for (const [name, err, ok] of fields) {
+          const el = form.elements.namedItem(name) as HTMLInputElement;
+          const bad = !ok(el);
+          el.setAttribute('aria-invalid', String(bad));
+          document.getElementById(err)?.classList.toggle('is-shown', bad);
+          if (bad && !first) first = el;
+        }
+        if (first) { status.className = 'form-status form-status--error'; status.textContent = '표시된 항목을 확인해 주세요.'; first.focus(); return; }
+        try {
+          const data = new URLSearchParams();
+          new FormData(form).forEach((v, k) => data.append(k, String(v)));
+          await fetch(form.dataset.endpoint!, { method: 'POST', mode: 'no-cors', body: data });
+          form.reset();
+          status.className = 'form-status form-status--ok'; status.textContent = '상담 신청이 접수되었습니다. 곧 연락드릴게요.';
+        } catch {
+          status.className = 'form-status form-status--error'; status.textContent = '보내지 못했습니다. 만두나 전화로 연락해 주세요.';
+        }
+        status.focus();
+      });
+    }
+  </script>
+</Base>
