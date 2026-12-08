@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jinjjabg-hub.github.io/homepage/beautylab/sitemap-index.xml
