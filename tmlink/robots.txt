@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tm-link.pages.dev/sitemap-index.xml
