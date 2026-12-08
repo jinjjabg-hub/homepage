@@ -1,0 +1,211 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref } from '../data/site';
+
+const types = [
+  { v: 'app', label: '커스텀 앱 제작' },
+  { v: 'web', label: '홈페이지 제작' },
+  { v: 'bizhome', label: '비즈홈' },
+  { v: 'service', label: '자체 서비스 문의' },
+  { v: 'etc', label: '기타' },
+];
+const times = ['언제든 괜찮아요', '오전 (9~12시)', '오후 (12~18시)', '저녁 (18시 이후)', '통화보다 문자가 편해요'];
+---
+<Base
+  title="상담 신청 · 앱·홈페이지 제작 문의 | TM LINK"
+  description="TM LINK 상담 신청. 부산 앱 개발·홈페이지 제작·비즈홈 문의를 남기시면 1영업일 안에 연락드립니다. 전화 010-5334-2544."
+>
+  <section class="page-hero dark grid-bg" aria-labelledby="page-title">
+    <div class="container">
+      <p class="mono-label">// contact</p>
+      <h1 id="page-title">상담 신청</h1>
+      <p class="lead">1분이면 끝납니다. 접수되면 1영업일 안에 직접 연락드려요. 자세한 자료는 상담하면서 받습니다.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="form-title">
+    <div class="container contact">
+      <form class="form" id="contact-form" novalidate data-endpoint={site.formEndpoint} data-phone={site.phone}>
+        <h2 id="form-title">상담 신청서</h2>
+        <p class="note"><span class="req" aria-hidden="true">*</span> 표시는 꼭 적어 주셔야 하는 항목입니다.</p>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+
+        <fieldset class="field" aria-describedby="err-type">
+          <legend>문의 종류 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></legend>
+          <div class="choices choices--2">
+            {types.map((t, i) => (
+              <div class="choice">
+                <input type="radio" id={`type-${t.v}`} name="type" value={t.label} data-key={t.v} required={i === 0} />
+                <label for={`type-${t.v}`}>{t.label}</label>
+              </div>
+            ))}
+          </div>
+          <p class="error" id="err-type">문의 종류를 하나 골라 주세요.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="name">성함 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+          <p class="error" id="err-name">성함을 적어 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label for="phone">연락처 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label>
+          <span class="hint" id="hint-phone">예: 010-1234-5678</span>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="hint-phone err-phone" />
+          <p class="error" id="err-phone">연락 가능한 전화번호를 숫자로 정확히 적어 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label for="company">업종 / 회사명 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label>
+          <input class="input" id="company" name="company" type="text" autocomplete="organization" required aria-describedby="err-company" />
+          <p class="error" id="err-company">어떤 일을 하시는지 적어 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label for="budget">생각하는 예산 <span class="opt">선택</span></label>
+          <select class="select" id="budget" name="budget">
+            <option value="">아직 모르겠어요</option>
+            <option>100만원 미만</option>
+            <option>100만 ~ 300만원</option>
+            <option>300만 ~ 1,000만원</option>
+            <option>1,000만원 이상</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="time">연락 받기 편한 시간 <span class="opt">선택</span></label>
+          <select class="select" id="time" name="time">
+            {times.map((t) => <option>{t}</option>)}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">만들고 싶은 것 <span class="opt">선택</span></label>
+          <span class="hint" id="hint-message">누가 쓰는지, 꼭 필요한 기능, 참고하는 앱·사이트가 있으면 적어 주세요.</span>
+          <textarea class="textarea" id="message" name="message" aria-describedby="hint-message"></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">이 칸은 비워 두세요</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="field consent">
+          <p id="consent-text">상담 연락을 위해 성함·연락처·업종을 수집하며, 상담 목적 외에는 사용하지 않고 상담 종료 후 1년 안에 파기합니다.</p>
+          <div class="choice">
+            <input type="checkbox" id="agree" name="agree" value="동의" required aria-describedby="consent-text err-agree" />
+            <label for="agree">개인정보 수집·이용에 동의합니다 <span class="req" aria-hidden="true">*</span><span class="sr-only">(필수)</span></label>
+          </div>
+          <p class="error" id="err-agree">개인정보 수집에 동의해 주셔야 접수할 수 있어요.</p>
+        </div>
+
+        <button class="btn btn--primary" type="submit"><Icon name="send" size={18} /> 상담 신청 보내기</button>
+      </form>
+
+      <aside class="side-card" aria-labelledby="other-title">
+        <h2 id="other-title">바로 이야기하고 싶다면</h2>
+        <p class="note">통화가 편하시면 전화 주세요. {site.responseTime}드립니다.</p>
+        <a class="btn btn--primary" href={telHref}><Icon name="phone" size={18} /> 전화 {site.phone}</a>
+        {site.manduContactUrl && (
+          <a class="btn btn--line" href={site.manduContactUrl} target="_blank" rel="noopener"><Icon name="chat" size={18} /> 만두로 대화하기<span class="sr-only"> (새 창)</span></a>
+        )}
+        {site.kakaoChannelUrl && (
+          <a class="btn btn--line" href={site.kakaoChannelUrl} target="_blank" rel="noopener"><Icon name="chat" size={18} /> 카카오톡 채널 상담<span class="sr-only"> (새 창)</span></a>
+        )}
+        <hr style="border:0;border-top:1px solid var(--line);margin:24px 0" />
+        <p class="mono-label">Process</p>
+        <ol class="steps" style="grid-template-columns:1fr;gap:12px">
+          <li class="step"><span class="step__no">01</span><h3>신청서 접수</h3><p>남겨 주신 내용을 먼저 읽어 봅니다.</p></li>
+          <li class="step"><span class="step__no">02</span><h3>1영업일 안에 연락</h3><p>통화로 필요한 것을 함께 정리합니다.</p></li>
+          <li class="step"><span class="step__no">03</span><h3>범위·견적 안내</h3><p>만들 범위와 비용을 먼저 알려 드립니다.</p></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const status = document.getElementById('form-status') as HTMLElement | null;
+    if (form && status) {
+      // 업무 분야 페이지에서 ?type=app 처럼 넘어오면 문의 종류를 미리 고른다
+      const pre = new URLSearchParams(location.search).get('type');
+      if (pre) {
+        const r = form.querySelector<HTMLInputElement>(`input[name="type"][data-key="${CSS.escape(pre)}"]`);
+        if (r) r.checked = true;
+      }
+
+      const setError = (el: HTMLElement, errId: string, bad: boolean) => {
+        document.getElementById(errId)?.classList.toggle('is-shown', bad);
+        if (el instanceof HTMLInputElement && el.type === 'radio') {
+          form.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((r) => r.setAttribute('aria-invalid', String(bad)));
+        } else {
+          el.setAttribute('aria-invalid', String(bad));
+        }
+      };
+
+      const checks: Array<[() => HTMLElement, string, () => boolean]> = [
+        [() => form.querySelector('input[name="type"]')!, 'err-type', () => !!form.querySelector('input[name="type"]:checked')],
+        [() => form.elements.namedItem('name') as HTMLElement, 'err-name', () => (form.elements.namedItem('name') as HTMLInputElement).value.trim().length > 0],
+        [() => form.elements.namedItem('phone') as HTMLElement, 'err-phone', () => /^[0-9\-\s+()]{9,}$/.test((form.elements.namedItem('phone') as HTMLInputElement).value.trim())],
+        [() => form.elements.namedItem('company') as HTMLElement, 'err-company', () => (form.elements.namedItem('company') as HTMLInputElement).value.trim().length > 0],
+        [() => form.elements.namedItem('agree') as HTMLElement, 'err-agree', () => (form.elements.namedItem('agree') as HTMLInputElement).checked],
+      ];
+
+      // 오류가 난 칸을 고치면 바로 오류 표시를 지운다
+      form.addEventListener('input', () => {
+        checks.forEach(([el, id, ok]) => {
+          if (document.getElementById(id)?.classList.contains('is-shown') && ok()) setError(el(), id, false);
+        });
+      });
+
+      const show = (msg: string, kind: 'ok' | 'error') => {
+        status.className = `form-status form-status--${kind}`;
+        status.textContent = msg;
+        status.focus();
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let firstBad: HTMLElement | null = null;
+        let count = 0;
+        checks.forEach(([el, id, ok]) => {
+          const bad = !ok();
+          setError(el(), id, bad);
+          if (bad) { count++; firstBad ??= el(); }
+        });
+        if (firstBad) {
+          show(`입력하지 않았거나 잘못 입력한 항목이 ${count}개 있습니다. 표시된 곳을 확인해 주세요.`, 'error');
+          (firstBad as HTMLElement).focus();
+          return;
+        }
+        if ((form.elements.namedItem('website') as HTMLInputElement).value) return; // 스팸 방지
+
+        const endpoint = form.dataset.endpoint;
+        const phone = form.dataset.phone;
+        if (!endpoint) {
+          show(`온라인 접수를 준비하고 있습니다. 번거로우시겠지만 전화 ${phone}로 연락해 주세요.`, 'error');
+          return;
+        }
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+        const label = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = '보내는 중…';
+        try {
+          const data = new URLSearchParams();
+          new FormData(form).forEach((v, k) => { if (k !== 'website') data.append(k, String(v)); });
+          data.append('source', 'tmlink-homepage');
+          await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: data });
+          form.reset();
+          show('상담 신청이 접수되었습니다. 1영업일 안에 연락드릴게요.', 'ok');
+        } catch {
+          show(`보내지 못했습니다. 잠시 뒤 다시 시도하시거나 전화 ${phone}로 연락해 주세요.`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }
+      });
+    }
+  </script>
+</Base>

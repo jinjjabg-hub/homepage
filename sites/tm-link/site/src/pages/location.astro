@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref } from '../data/site';
+---
+<Base
+  title="오시는 길 | TM LINK 부산 앱·웹 제작"
+  description="TM LINK 오시는 길. 부산 사무실 위치와 방문 안내, 네이버 지도 길찾기. 전국 원격 상담 가능, 전화 010-5334-2544."
+>
+  <section class="page-hero dark grid-bg" aria-labelledby="page-title">
+    <div class="container">
+      <p class="mono-label">// location</p>
+      <h1 id="page-title">오시는 길</h1>
+      <p class="lead">부산에서 일하고, 전국 어디든 원격으로 상담·제작합니다.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="place-title">
+    <div class="container location">
+      <div>
+        <h2 id="place-title">TM LINK 사무실</h2>
+        <dl class="facts">
+          <div><dt>주소</dt><dd>{site.address || `${site.region} (상세 주소 업데이트 예정)`}</dd></div>
+          {site.hours && <div><dt>운영 시간</dt><dd>{site.hours}</dd></div>}
+          <div><dt>전화</dt><dd><a href={telHref}>{site.phone}</a></dd></div>
+          {site.email && <div><dt>이메일</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}
+          <div><dt>상담 지역</dt><dd>{site.serviceArea}</dd></div>
+        </dl>
+        <p class="note" style="margin-top:20px">{site.visitNote || '방문하시기 전에 전화로 먼저 연락해 주세요.'}</p>
+        <div class="btn-row" style="margin-top:12px">
+          {site.naverMapUrl && (
+            <a class="btn btn--primary" href={site.naverMapUrl} target="_blank" rel="noopener"><Icon name="map" size={18} /> 네이버 지도로 길찾기<span class="sr-only"> (새 창)</span></a>
+          )}
+          <a class={site.naverMapUrl ? 'btn btn--line' : 'btn btn--primary'} href={telHref}><Icon name="phone" size={18} /> 전화로 위치 문의</a>
+        </div>
+      </div>
+
+      <!-- 네이버 지도 링크를 받으면 이 영역을 지도 이미지(또는 링크 카드)로 바꿉니다. -->
+      <div class="map-slot dark grid-bg">
+        <div>
+          <span class="map-slot__pin"><Icon name="map" size={28} /></span>
+          <p><strong>{site.name}</strong>{site.address || site.region}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="remote-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="mono-label">Remote</p>
+        <h2 id="remote-title">멀리 계셔도 괜찮습니다</h2>
+        <p>부산 밖이라도 전화와 온라인으로 상담하고 제작합니다. 상담 신청을 남기시면 1영업일 안에 연락드립니다.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/">상담 신청하기 <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,167 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site, apps, telHref, SITE_URL } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = new URL('/og.png', SITE_URL).href;
+
+const nav = [
+  { href: '/services/', label: '업무 분야' },
+  { href: '/about/', label: '대표 소개' },
+  { href: '/location/', label: '오시는 길' },
+];
+const isCurrent = (href: string) => path === href;
+
+// 구조화 데이터: 값이 있는 항목만 넣는다 (지어낸 값 없음)
+const address: Record<string, string> = { '@type': 'PostalAddress', addressLocality: site.region, addressCountry: 'KR' };
+if (site.address) address.streetAddress = site.address;
+if (site.postalCode) address.postalCode = site.postalCode;
+const business: Record<string, unknown> = {
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#business`,
+  name: site.name,
+  alternateName: site.alternateNames,
+  description: `${site.region}의 앱 개발·웹 제작사. 커스텀 앱 제작, 홈페이지·비즈홈 제작, 오토명함·카드북·만두·주주도사를 직접 만들고 운영합니다.`,
+  url: `${SITE_URL}/`,
+  telephone: site.phoneIntl,
+  address,
+  areaServed: 'KR',
+  image: ogImage,
+  founder: { '@type': 'Person', name: site.ceo, jobTitle: site.ceoTitle },
+  sameAs: [site.legacySite, site.bniUrl],
+};
+if (site.email) business.email = site.email;
+if (site.naverMapUrl) business.hasMap = site.naverMapUrl;
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', ...business });
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#0b1530" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TM LINK — 부산에서 앱과 웹을 만듭니다" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json" set:html={jsonLd} />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="/" aria-label="TM LINK 홈">
+        <span class="logo__mark" aria-hidden="true">TM</span><span class="logo__word">LINK</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+        <span class="menu-btn__open"><Icon name="menu" size={22} /></span>
+        <span class="menu-btn__close"><Icon name="close" size={22} /></span>
+        <span class="menu-btn__label">메뉴</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="주 메뉴" data-nav>
+        <ul>
+          {nav.map((item) => (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+          <li class="site-nav__tel"><a href={telHref}><Icon name="phone" size={16} /> {site.phone}</a></li>
+          <li><a class="btn btn--primary btn--sm" href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>상담 신청</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="site-footer dark">
+    <div class="container site-footer__grid">
+      <div>
+        <a class="logo logo--footer" href="/" aria-label="TM LINK 홈">
+          <span class="logo__mark" aria-hidden="true">TM</span><span class="logo__word">LINK</span>
+        </a>
+        <p class="site-footer__tag">{site.tagline}</p>
+        <dl class="site-footer__info">
+          <div><dt>상호</dt><dd>{site.name}</dd></div>
+          <div><dt>대표</dt><dd>{site.ceo}</dd></div>
+          {site.bizNumber && <div><dt>사업자등록번호</dt><dd>{site.bizNumber}</dd></div>}
+          <div><dt>주소</dt><dd>{site.address || site.region}</dd></div>
+          <div><dt>전화</dt><dd><a href={telHref}>{site.phone}</a></dd></div>
+          {site.email && <div><dt>이메일</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}
+        </dl>
+      </div>
+      <nav aria-label="사이트 바로가기">
+        <h2 class="site-footer__h">사이트</h2>
+        <ul>
+          <li><a href="/">홈</a></li>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href="/contact/">상담 신청</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="TM LINK 서비스">
+        <h2 class="site-footer__h">서비스</h2>
+        <ul>
+          {apps.map((a) => (
+            <li><a href={a.url} target="_blank" rel="noopener">{a.name}<span class="sr-only"> (새 창)</span></a></li>
+          ))}
+          <li><a href={site.bniUrl} target="_blank" rel="noopener">BNI 파이오니어<span class="sr-only"> (새 창)</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="빠른 연락">
+    <a class="mobile-bar__tel" href={telHref}><Icon name="phone" size={18} /> 전화하기</a>
+    <a class="mobile-bar__cta" href="/contact/">상담 신청 <Icon name="arrow" size={18} /></a>
+  </nav>
+
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+    const nav = document.querySelector<HTMLElement>('[data-nav]');
+    if (btn && nav) {
+      const set = (open: boolean) => {
+        btn.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
+      };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+      });
+      window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+    }
+  </script>
+</body>
+</html>

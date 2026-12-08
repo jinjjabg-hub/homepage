@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, apps } from '../data/site';
+
+// 출처: tmlink.bizmy.net (비즈홈 소개의 일하는 방식)
+const principles = [
+  { no: '01', title: '템플릿이 아닌 1:1 맞춤', text: '업종·성향·고객층을 듣고 대표가 직접 디자인합니다. 같은 업종이어도 같은 결과물은 없습니다.' },
+  { no: '02', title: '직접 만들고 직접 운영', text: '오토명함·카드북·만두·주주도사·비즈홈 모두 기획부터 운영까지 TM LINK가 직접 합니다.' },
+  { no: '03', title: '만든 뒤 부담 없이', text: '비즈홈은 호스팅 유지비 0원, 문구는 수정 버튼 하나로 직접 고칠 수 있게 만듭니다.' },
+  { no: '04', title: '언어의 벽 없이', text: '4개 국어 기본 지원, 14개 언어 실시간 번역처럼 해외 고객과도 이어지게 만듭니다.' },
+];
+---
+<Base
+  title="송승훈 대표 소개 | TM LINK 부산 앱 개발"
+  description="TM LINK 송승훈 대표 소개. 부산의 앱 메이커로 비즈홈·오토명함·카드북·만두·주주도사를 직접 만들고 운영합니다."
+>
+  <section class="page-hero dark grid-bg" aria-labelledby="page-title">
+    <div class="container">
+      <p class="mono-label">// about · maker</p>
+      <h1 id="page-title">송승훈 대표 소개</h1>
+      <p class="lead">{site.tagline} 부산에서 앱을 만드는 TM LINK의 대표이자 개발자입니다.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="message-title">
+    <div class="container profile">
+      <div>
+        <!-- 대표 사진을 받으면 아래 자리 표시를 <img src="/images/ceo.webp" alt="송승훈 대표" width="760" height="950"> 로 바꿉니다. -->
+        <div class="photo-slot" role="img" aria-label="대표 사진 자리 (사진 준비 중)">
+          <div><strong>PHOTO</strong>대표 사진 자리</div>
+        </div>
+      </div>
+      <div>
+        <p class="mono-label">Message</p>
+        <h2 id="message-title">"대표님 한 사람이 하나의 브랜드가 되도록 만듭니다."</h2>
+        <p>
+          BNI에서 리퍼럴을 주고받으며 소개가 끊기는 순간을 자주 봤습니다.
+          소개받은 분이 "그래서 이 대표님은 정확히 무슨 일을 하시죠?"라고 물을 때, 보여줄 곳이 없다는 것.
+          비즈홈은 그 질문에 답하는 홈페이지입니다.
+        </p>
+        <dl class="facts">
+          <div><dt>이름</dt><dd>{site.ceo}</dd></div>
+          <div><dt>직함</dt><dd>{site.ceoTitle}</dd></div>
+          <div><dt>소속</dt><dd><a href={site.bniUrl} target="_blank" rel="noopener">{site.affiliation}<span class="sr-only"> (새 창)</span></a></dd></div>
+          <div><dt>지역</dt><dd>{site.serviceArea}</dd></div>
+          <!-- 경력·이력을 받으면 여기에 <div><dt>경력</dt><dd>…</dd></div> 로 추가합니다. -->
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="principle-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="mono-label">How I work</p>
+        <h2 id="principle-title">일하는 방식</h2>
+      </div>
+      <ul class="cards cards--2">
+        {principles.map((p) => (
+          <li class="card">
+            <p class="card__index">{p.no}</p>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="made-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="mono-label">Made by TM LINK</p>
+        <h2 id="made-title">직접 만든 서비스</h2>
+      </div>
+      <ul class="feature-list">
+        {apps.map((a) => (
+          <li>
+            <Icon name={a.icon} size={20} />
+            <div>
+              <strong><a href={a.url} target="_blank" rel="noopener">{a.name} <span lang="en">{a.en}</span><span class="sr-only"> (새 창)</span></a></strong>
+              <span>{a.category} · {a.price}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="만들고 싶은 것이 있다면, 직접 이야기해 주세요." />
+</Base>
